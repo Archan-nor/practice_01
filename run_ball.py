@@ -3,6 +3,7 @@ import ball
 import random
 from ball import Ball
 import time
+from seven_segments_proc import Number
 
 num_balls = 5
 turtle.speed(0)
@@ -18,6 +19,7 @@ ypos = []
 vx = []
 vy = []
 ball_color = []
+
 
 # create random number of balls, num_balls, located at random positions within the canvas; each ball has a random velocity value in the x and y direction and is painted with a random color
 for i in range(num_balls):
@@ -39,16 +41,26 @@ def draw_border():
         turtle.forward(2*canvas_height)
         turtle.left(90)
 
-dt = 0.2 # time step
+Tom = turtle.Turtle()
+tom_color = (255, 0, 0)
+tom = Number(Tom, tom_color)
+delay_in_seconds = 0.2
+
+
+dt = 3 # time step
 while (True):
-    turtle.clear()
-    draw_border()
-    for i in range(num_balls):
-        ball = Ball(ball_color[i], ball_radius)
-        ball.draw_ball(xpos[i], ypos[i])
-        ball.move_ball(i, xpos, ypos, vx, vy, dt)
-        ball.update_ball_velocity(i, xpos, ypos, vx, vy, canvas_width, canvas_height, ball_radius)
-    turtle.update()
+    for j in range(10):
+        tom.draw(j)
+        tom.delay(delay_in_seconds)
+        turtle.update()
+        turtle.clear()
+        draw_border()
+        for i in range(num_balls):
+            ball = Ball(ball_color[i], ball_radius)
+            ball.draw_ball(xpos[i], ypos[i])
+            ball.move_ball(i, xpos, ypos, vx, vy, dt)
+            ball.update_ball_velocity(i, xpos, ypos, vx, vy, canvas_width, canvas_height, ball_radius)
+        turtle.update()
 
 # hold the window; close it by clicking the window close 'x' mark
 turtle.done()
