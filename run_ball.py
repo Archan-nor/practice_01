@@ -1,6 +1,8 @@
 import turtle
 import ball
 import random
+from ball import Ball
+import time
 
 num_balls = 5
 turtle.speed(0)
@@ -42,7 +44,8 @@ while (True):
     turtle.clear()
     draw_border()
     for i in range(num_balls):
-        ball.draw_ball(ball_color[i], ball_radius, xpos[i], ypos[i])
+        ball = Ball(ball_color[i], ball_radius)
+        ball.draw_ball(xpos[i], ypos[i])
         ball.move_ball(i, xpos, ypos, vx, vy, dt)
         ball.update_ball_velocity(i, xpos, ypos, vx, vy, canvas_width, canvas_height, ball_radius)
     turtle.update()
