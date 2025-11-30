@@ -1,156 +1,75 @@
 import turtle
+import time
 
-def init(my_turtle, color):
-    turtle.speed(0)
-    turtle.tracer(0)
-    turtle.hideturtle()
-    turtle.colormode(255)
-    
-    my_turtle.color(color)
-    my_turtle.penup()
-    my_turtle.setheading(0)
-    my_turtle.goto(0, 0)
-    my_turtle.pensize(10)
+class Number:
+    def __init__(self, turtle_obj, color):
+        self.t = turtle_obj
+        self.t.speed(0)
+        turtle.tracer(0)
+        self.t.hideturtle()
+        turtle.colormode(255)
+        self.t.color(color)
+        self.t.penup()
+        self.t.pensize(10)
 
+    def move(self, x, y):
+        self.t.penup()
+        self.t.goto(x, y)
+        self.t.setheading(0)
 
-def draw(my_turtle, digit):
-    if digit == 0:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.penup()
+    def draw(self, digit):
+        t = self.t
+        self.clear()
+        self.move(-50, 100)
 
-    if digit == 1:
-        my_turtle.goto(50, 100)
-        my_turtle.pendown()
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.penup()
+        if digit == 0:
+            t.pendown(); t.forward(100); t.right(90); t.forward(200); t.right(90); t.forward(100); t.right(90); t.forward(200); t.penup()
 
-    if digit == 2:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.penup()
+        elif digit == 1:
+            self.move(50, 100)
+            t.pendown(); t.right(90); t.forward(200); t.penup()
 
-    if digit == 3:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.forward(-100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.left(90)
-        my_turtle.penup()
+        elif digit == 2:
+            t.pendown(); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.left(90); t.forward(100); t.left(90); t.forward(100); t.penup()
 
-    if digit == 4:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.forward(-100)
-        my_turtle.forward(-100)
-        my_turtle.right(90)
-        my_turtle.penup()
+        elif digit == 3:
+            t.pendown(); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.backward(100); t.left(90); t.forward(100); t.right(90); t.forward(100); t.penup()
 
-    if digit == 5:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.forward(-100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.left(90)
-        my_turtle.penup()
+        elif digit == 4:
+            t.pendown(); t.right(90); t.forward(100); t.left(90); t.forward(100); t.left(90); t.forward(200); t.penup()
 
-    if digit == 6:
-        draw(my_turtle, 5)
-        my_turtle.goto(-50, 0)
-        my_turtle.pendown()
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.penup()
-    
-    if digit == 7:
-        my_turtle.goto(-50, 100)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.forward(-100)
-        draw(my_turtle, 1)
+        elif digit == 5:
+            t.pendown(); t.forward(100); t.backward(100); t.right(90); t.forward(100); t.left(90); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.penup()
 
-    if digit == 8:
-        draw(my_turtle, 0)
-        my_turtle.goto(-50, 0)
-        my_turtle.pendown()
-        my_turtle.forward(100)
-        my_turtle.penup()
+        elif digit == 6:
+            t.pendown(); t.forward(100); t.backward(100); t.right(90); t.forward(100); t.left(90); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.left(90); t.forward(100); t.penup()
 
-    if digit == 9:
-        draw(my_turtle, 5)
-        my_turtle.goto(50, 100)
-        my_turtle.pendown()
-        my_turtle.right(90)
-        my_turtle.forward(100)
-        my_turtle.left(90)
-        my_turtle.penup()
+        elif digit == 7:
+            t.pendown(); t.forward(100); t.backward(100); t.right(90); t.forward(200); t.penup()
 
-def clear(my_turtle):
-    my_turtle.clear()
+        elif digit == 8:
+            t.pendown(); t.forward(100); t.right(90); t.forward(200); t.right(90); t.forward(100); t.right(90); t.forward(200); t.backward(100); t.right(90); t.forward(100); t.penup()
 
-def my_delay(dt):
-    import time
-    start =  time.time()
-    while time.time() - start < dt:
-        pass
+        elif digit == 9:
+            t.pendown(); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.backward(100); t.left(90); t.forward(100); t.right(90); t.forward(100); t.right(90); t.forward(100); t.penup()
+
+    def clear(self):
+        self.t.clear()
+
+    def delay(self, dt):
+        time.sleep(dt)
+
 
 Tom = turtle.Turtle()
 tom_color = (255, 0, 0)
-init(Tom, tom_color)
-delay_in_seconds = 0.2
+tom = Number(Tom, tom_color)
+
+delay_in_seconds = 0.5
+
 while True:
-    for i in range(0, 10):
-        clear(Tom)
-        draw(Tom, i)
-        my_delay(delay_in_seconds)
+    for i in range(10):
+        tom.draw(i)
+        tom.delay(delay_in_seconds)
         turtle.update()
 
 turtle.done()
-
